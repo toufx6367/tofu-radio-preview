@@ -4,14 +4,15 @@
  "latest": {
   "date": "2026-11-30",
   "title": "夜版：ダウ理論とMTFで見る6通貨、日経6万円回復とAI一斉退役の日",
-  "mp4_url": "https://toufx6367.github.io/tofu-radio-preview/video/2026-11-30-ja.mp4",
-  "duration_seconds": 370.74
+  "mp4_url": "http://127.0.0.1:8321/2026-11-30-ja.mp4",
+  "duration_seconds": 370.74,
+  "mp4_url_note": "Echo-local mirror (darkhttpd on the Echo itself, /data/radio). The GitHub Pages copy of the MP4 is not uploaded yet (binary push blocked from the VM); once video/2026-11-30-ja.mp4 is pushed to this repo, restore mp4_url to https://toufx6367.github.io/tofu-radio-preview/video/2026-11-30-ja.mp4"
  },
  "episodes": [
   {
    "date": "2026-11-30",
    "title": "夜版：ダウ理論とMTFで見る6通貨、日経6万円回復とAI一斉退役の日",
-   "mp4_url": "https://toufx6367.github.io/tofu-radio-preview/video/2026-11-30-ja.mp4",
+   "mp4_url": "http://127.0.0.1:8321/2026-11-30-ja.mp4",
    "duration_seconds": 370.74
   }
  ]
