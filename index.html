@@ -92,6 +92,9 @@ main{max-width:1280px;margin:0 auto;padding:16px}
 /* every point opens its detail right under it on a click (and closes it again); "詳細なし" when the script has none */
 #panel li.more{cursor:pointer}
 #panel li.more:hover .pt,#panel li.more.open .pt{color:var(--yellow)}
+/* a price inside a point is a small button: a tap copies just its digits (no commas), ready to paste into TradingView */
+button.px{font:inherit;font-weight:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+button.px.copied{color:var(--yellow)}
 #panel li .detail p.none{color:var(--muted);background:rgba(255,255,255,.04);border-left-color:var(--line)}
 #panel li .detail{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s cubic-bezier(.2,.8,.2,1)}
 #panel li .detail>div{overflow:hidden}
@@ -716,7 +719,7 @@ function partHtml(p) {
   const n = ep.news[p.index];
   return `<div class="tag">NEWS ${String(p.index + 1).padStart(2, "0")} / ${String(ep.news.length).padStart(2, "0")}</div>
     <h2>${headCopy(n.label, esc(n.label))}</h2><ul>${n.points.map((x, j) =>
-      `<li class="more" data-point="${j}" tabindex="0" aria-expanded="false" style="animation-delay:${0.35 + j * 0.45}s"><span class="pt">${esc(x)}</span><div class="detail"><div>${
+      `<li class="more" data-point="${j}" tabindex="0" aria-expanded="false" style="animation-delay:${0.35 + j * 0.45}s"><span class="pt">${priceHtml(x)}</span><div class="detail"><div>${
         n.details?.[j] ? `<p>${esc(n.details[j])}</p>` : `<p class="none">${tr("none")}</p>`}</div></div></li>`).join("")}</ul>`;
 }
 // the closing shows the image of today's highlight (the script's "highlight": which news the closing picks), linked to it
@@ -733,6 +736,17 @@ async function copyText(t) {
   const ta = document.createElement("textarea"); ta.value = t; ta.style.cssText = "position:fixed;opacity:0"; document.body.append(ta); ta.select();
   try { return document.execCommand("copy"); } catch { return false; } finally { ta.remove(); }
 }
+// a price inside a point becomes a small button that copies just its digits (no commas), ready to paste into TradingView
+const priceHtml = x => esc(x).replace(/\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+\.\d+/g, m => `<button class="px" data-copy="${m.replace(/,/g, "")}" title="${tr("copyHint")}">${m}</button>`);
+document.addEventListener("click", async e => {
+  const b = e.target.closest("button.px"); if (!b) return;
+  e.stopPropagation();
+  if (!await copyText(b.dataset.copy)) return;
+  b.classList.remove("copied"); void b.offsetWidth; b.classList.add("copied");
+  const t = $("tip"); t.textContent = tr("copied");
+  t.style.left = e.clientX + "px"; t.style.top = e.clientY + "px";
+  t.classList.remove("go"); void t.offsetWidth; t.classList.add("go");
+}, true);
 $("panel").addEventListener("click", async e => {
   if (e.target.closest("a.pick")) { audio.pause(); return; }
   const b = e.target.closest("button.head"); if (!b) return;
@@ -1014,7 +1028,7 @@ async function load(date, lang = LANG, at = 0) {
     const src = srcOf(n), img = n.link?.image && n.link.status !== 404;
     return `<article class="item"><button class="jump" data-seg="${newsSeg(j)}" title="${tr("jump")}"><span class="d">${String(j + 1).padStart(2, "0")}</span><b>${esc(n.label)}</b><i>${mmss(ep.segments[newsSeg(j)]?.start || 0)}</i></button>`
       + (img ? `<a class="pic" href="${esc(n.link.url)}" target="_blank" rel="noopener noreferrer"><img src="${esc(n.link.image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.remove()"></a>` : "")
-      + `<ul class="pts">${n.points.map((x, k) => `<li><b>${esc(x)}</b>${n.details?.[k] ? `<span>${esc(n.details[k])}</span>` : ""}</li>`).join("")}</ul>`
+      + `<ul class="pts">${n.points.map((x, k) => `<li><b>${priceHtml(x)}</b>${n.details?.[k] ? `<span>${esc(n.details[k])}</span>` : ""}</li>`).join("")}</ul>`
       + `<div class="srcs">${src ? linkLine(src, tr("source") + tr("colon")) : ""}${n.link?.found_by ? linkLine(n.link, tr("related") + tr("colon")) : ""}</div></article>`;
   }).join("");
   $("toc").innerHTML = ep.news.map((n, j) =>
