@@ -2,13 +2,19 @@
  "schema": "tofu-radio-index/1",
  "note": "Echo daemon: use latest.mp4_url as today's episode video URL.",
  "latest": {
-  "date": "2026-12-09",
-  "title": "朝版：ゴールド3,769ドル、ポンド円反発と世界最大のナガコムシ新種",
-  "mp4_url": "http://192.168.0.81:8322/2026-12-09-ja.mp4",
-  "duration_seconds": 698.28,
+  "date": "2026-12-10",
+  "title": "朝版：ゴールド3,772ドル、ドル円161円台へ続伸とコハクベニクラゲ新種",
+  "mp4_url": "http://192.168.0.81:8322/2026-12-10-ja.mp4",
+  "duration_seconds": 682.84,
   "mp4_url_note": "Served from dt (Windows PC on the LAN, C:\\Users\\touty\\echo-muse\\radio-host, python http.server port 8322, started via radio-host\\start_host.ps1 WMI). The player refuses any address of the device itself (loopback and its own LAN address), so the file cannot be hosted on the Echo. dt must be on for playback."
  },
  "episodes": [
+  {
+   "date": "2026-12-10",
+   "title": "朝版：ゴールド3,772ドル、ドル円161円台へ続伸とコハクベニクラゲ新種",
+   "mp4_url": "http://192.168.0.81:8322/2026-12-10-ja.mp4",
+   "duration_seconds": 682.84
+  },
   {
    "date": "2026-12-09",
    "title": "朝版：ゴールド3,769ドル、ポンド円反発と世界最大のナガコムシ新種",
@@ -20,12 +26,6 @@
    "title": "朝版：ゴールド3,763ドルへ押し、ユーロドル反発とノーベル賞硤合氏の会見",
    "mp4_url": "http://192.168.0.81:8322/2026-12-08-ja.mp4",
    "duration_seconds": 733.04
-  },
-  {
-   "date": "2026-12-07",
-   "title": "朝版：週明けは金曜終値から、ゴールド3,789ドルとベヌーのリン酸エステル発見",
-   "mp4_url": "http://192.168.0.81:8322/2026-12-07-ja.mp4",
-   "duration_seconds": 746.72
   }
  ]
 }
