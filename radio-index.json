@@ -2,13 +2,19 @@
  "schema": "tofu-radio-index/1",
  "note": "Echo daemon: use latest.mp4_url as today's episode video URL.",
  "latest": {
-  "date": "2026-12-11",
-  "title": "朝版：ゴールド3,700ドル割れ目前、ドル円161円台続伸と水星探査機みお分離",
-  "mp4_url": "http://192.168.0.81:8322/2026-12-11-ja.mp4",
-  "duration_seconds": 703.97,
+  "date": "2026-12-12",
+  "title": "朝版：ノーベル化学賞の硤合憲三さんにメダル、Gemini文字起こし新モデルとスラッシング",
+  "mp4_url": "http://192.168.0.81:8322/2026-12-12-ja.mp4",
+  "duration_seconds": 289.4,
   "mp4_url_note": "Served from dt (Windows PC on the LAN, C:\\Users\\touty\\echo-muse\\radio-host, python http.server port 8322, started via radio-host\\start_host.ps1 WMI). The player refuses any address of the device itself (loopback and its own LAN address), so the file cannot be hosted on the Echo. dt must be on for playback."
  },
  "episodes": [
+  {
+   "date": "2026-12-12",
+   "title": "朝版：ノーベル化学賞の硤合憲三さんにメダル、Gemini文字起こし新モデルとスラッシング",
+   "mp4_url": "http://192.168.0.81:8322/2026-12-12-ja.mp4",
+   "duration_seconds": 289.4
+  },
   {
    "date": "2026-12-11",
    "title": "朝版：ゴールド3,700ドル割れ目前、ドル円161円台続伸と水星探査機みお分離",
@@ -20,12 +26,6 @@
    "title": "朝版：ゴールド3,772ドル、ドル円161円台へ続伸とコハクベニクラゲ新種",
    "mp4_url": "http://192.168.0.81:8322/2026-12-10-ja.mp4",
    "duration_seconds": 682.84
-  },
-  {
-   "date": "2026-12-09",
-   "title": "朝版：ゴールド3,769ドル、ポンド円反発と世界最大のナガコムシ新種",
-   "mp4_url": "http://192.168.0.81:8322/2026-12-09-ja.mp4",
-   "duration_seconds": 698.28
   }
  ]
 }
